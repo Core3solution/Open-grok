@@ -1,0 +1,46 @@
+[project]
+name = "core3-agents-local"
+version = "0.1.0"
+description = "CORE 3 Agents Local: agentes de prospecção e comercial com modelo local (Ollama)."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.162.4",
+    "httpx>=0.28.1",
+    "langgraph>=1.2.20",
+    "langgraph-checkpoint-sqlite>=3.1.3",
+    "playwright>=1.65.0",
+    "pydantic>=2.14.3",
+    "python-multipart>=0.0.33",
+    "uvicorn>=0.54.0",
+]
+
+[project.scripts]
+core3-agents-local = "core3.main:run"
+core3 = "core3.cli.main:run"
+
+[build-system]
+requires = ["uv_build>=0.13.8,<0.14.0"]
+build-backend = "uv_build"
+
+[tool.uv]
+# Only resolve package versions published at least two weeks before the build (supply-chain hygiene).
+exclude-newer = "2026-11-11T00:00:00Z"
+
+[tool.uv.build-backend]
+module-name = "core3"
+module-root = "backend"
+
+[tool.pytest.ini_options]
+pythonpath = ["backend"]
+testpaths = ["tests"]
+markers = [
+    "live: needs real Ollama/network",
+    "browser: launches headless Chromium (runs by default)",
+]
+addopts = "-m 'not live'"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]
